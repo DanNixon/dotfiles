@@ -67,7 +67,6 @@
     nixosConfigurations = {
       hina = import ./configurations/hina/nixos {inherit inputs outputs;};
       koa = import ./configurations/koa/nixos {inherit inputs outputs;};
-      maya = import ./configurations/maya/nixos {inherit inputs outputs;};
       yama = import ./configurations/yama/nixos {inherit inputs outputs;};
     };
 
@@ -75,7 +74,6 @@
       generic = import ./configurations/generic/home-manager {inherit inputs outputs;};
       "dan@hina" = import ./configurations/hina/home-manager {inherit inputs outputs;};
       "dan@koa" = import ./configurations/koa/home-manager {inherit inputs outputs;};
-      "dan@maya" = import ./configurations/maya/home-manager {inherit inputs outputs;};
       "dan@yama" = import ./configurations/yama/home-manager {inherit inputs outputs;};
     };
   };
