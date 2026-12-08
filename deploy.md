@@ -23,10 +23,9 @@ Assumptions:
 3. COSMIC setup (`./script/cosmic-config-deploy.sh`)
 4. [Flatpak](./flatpak)
 5. sops-nix setup
-    1. Generate new SSH key in `~/.ssh/sops-nix`
-    2. Derive age key (`ssh-to-age < ~/.ssh/sops-nix.pub`)
-    3. Update `.sops.yaml`
-    4. Update keys for each secret (`sops updatekeys SECRET`)
+    1. Generate key: `sops updatekeys apps/cert-manager/src/secrets.yml`
+    2. Update `.sops.yaml`
+    3. Update keys for each secret (`sops updatekeys SECRET`)
 6. [Firefox](./firefox/)
 7. Tailscale (`sudo tailscale up --accept-routes`)
 8. Borg/Borgmatic

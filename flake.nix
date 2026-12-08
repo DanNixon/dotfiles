@@ -55,7 +55,6 @@
             mdl
 
             # Secret management
-            ssh-to-age
             sops
           ];
         };

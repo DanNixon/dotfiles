@@ -35,7 +35,7 @@
 
   sops = {
     defaultSopsFile = ./secrets.yaml;
-    age.sshKeyPaths = ["${config.home.homeDirectory}/.ssh/sops-nix"];
+    age.keyFile = "${config.home.homeDirectory}/.local/share/sops-nix.txt";
   };
 
   home.packages = with pkgs; [
