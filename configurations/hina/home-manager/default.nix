@@ -15,18 +15,21 @@ in
       ({...}: {
         home.stateVersion = "26.05";
 
-        programs.borgmatic.backups."main" = {
-          location = {
-            sourceDirectories = [
-              "/home/dan/documents"
-              "/home/dan/notebook"
-              "/home/dan/.local/share/koishi-store"
-              "/home/dan/.local/share/password-store"
-              "/home/dan/phone"
-            ];
-            repositories = ["ssh://lkqv1sw2@lkqv1sw2.repo.borgbase.com/./repo"];
-          };
-          storage.encryptionPasscommand = "koishi get borg/hina.yaml passphrase";
+        programs.borgmatic.backups."main".settings = {
+          source_directories = [
+            "/home/dan/documents"
+            "/home/dan/notebook"
+            "/home/dan/.local/share/koishi-store"
+            "/home/dan/.local/share/password-store"
+            "/home/dan/phone"
+          ];
+          repositories = [
+            {
+              label = "borgbase";
+              path = "ssh://lkqv1sw2@lkqv1sw2.repo.borgbase.com/./repo";
+            }
+          ];
+          encryption_passcommand = "koishi get borg/hina.yaml passphrase";
         };
       })
     ];
