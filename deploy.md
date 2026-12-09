@@ -23,7 +23,7 @@ Assumptions:
 3. COSMIC setup (`./script/cosmic-config-deploy.sh`)
 4. [Flatpak](./flatpak)
 5. sops-nix setup
-    1. Generate key: `sops updatekeys apps/cert-manager/src/secrets.yml`
+    1. Generate key: `umask 0266; age-keygen -pq > ~/.local/share/sops-nix.txt`
     2. Update `.sops.yaml`
     3. Update keys for each secret (`sops updatekeys SECRET`)
 6. [Firefox](./firefox/)
